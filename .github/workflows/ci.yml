@@ -26,5 +26,10 @@ jobs:
             --set-default
           rm -f server.key
 
-      - name: Validate Metadata
+      - name: Validate Metadata (pull requests)
+        if: github.event_name == 'pull_request'
         run: sf project deploy validate --source-dir force-app --test-level RunLocalTests
+
+      - name: Deploy Metadata (push to main)
+        if: github.event_name == 'push'
+        run: sf project deploy start --source-dir force-app --test-level RunLocalTests
